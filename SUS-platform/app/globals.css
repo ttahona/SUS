@@ -1,0 +1,361 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+@import "tailwindcss";
+
+/* ─── SUS DESIGN SYSTEM (from designs folder) ─────────────── */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --color-cream:     #FFFACD;
+  --color-cream-dark:#F5F0A8;
+  --color-ink:       #222222;
+  --color-muted:     #555555;
+  --color-sus-red:   #E63946;
+  --color-sus-red-dark: #D62828;
+  --color-sus-green: #2D6A4F;
+  --color-sus-green-dark: #1B4332;
+  --color-sus-green-light: #E8F5E9;
+  --color-sus-green-border: #B7E4C7;
+  --color-sus-gold:  #FFB703;
+  --color-sus-blue:  #5B9BD5;
+  --color-card:      #ffffff;
+  --color-sidebar:   #000000;
+
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(-4px); }
+    50%       { transform: translateY(4px); }
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar              { width: 6px; }
+::-webkit-scrollbar-track        { background: #f0edc8; }
+::-webkit-scrollbar-thumb        { background: #ccc; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover  { background: #aaa; }
+
+/* ─── COMPONENT CLASSES ───────────────────────────────────── */
+
+.sus-card {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 2px solid #222222;
+}
+
+.sus-card-sm {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  border: 1.5px solid #222222;
+}
+
+.sus-btn-primary {
+  background-color: black;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.sus-btn-primary:hover {
+  background-color: #333;
+  transform: scale(1.02);
+}
+
+.sus-btn-outline {
+  background-color: white;
+  color: black;
+  border: 2px solid black;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sus-btn-outline:hover {
+  background-color: #f0f0f0;
+}
+
+.sus-btn-oval {
+  background-color: var(--color-sus-red);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: transform 0.2s, background-color 0.2s;
+}
+.sus-btn-oval:hover {
+  background-color: var(--color-sus-red-dark);
+  transform: scale(1.03);
+}
+
+.sus-btn-connect {
+  background-color: var(--color-sus-red);
+  color: white;
+  border: 2px solid var(--color-sus-red);
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: 0.2s;
+}
+.sus-btn-connect:hover {
+  background-color: var(--color-sus-red-dark);
+  border-color: var(--color-sus-red-dark);
+  transform: scale(1.05);
+}
+
+.sus-btn-view {
+  background-color: transparent;
+  color: black;
+  border: 2px solid black;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: 0.2s;
+}
+.sus-btn-view:hover {
+  background-color: #f0f0f0;
+}
+
+.sus-btn-accept {
+  background-color: var(--color-sus-green);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+}
+.sus-btn-accept:hover {
+  background-color: var(--color-sus-green-dark);
+  transform: scale(1.05);
+}
+
+.sus-match-card {
+  background-color: white;
+  border-radius: 15px;
+  padding: 30px 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 2px solid #222222;
+  border-top: 8px solid var(--color-sus-red);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.sus-match-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.sus-request-card {
+  background-color: white;
+  border-radius: 15px;
+  padding: 20px 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 2px solid #222222;
+  border-left: 8px solid var(--color-sus-green);
+}
+
+.sus-progress-card {
+  background-color: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 2px solid #222222;
+  border-top: 8px solid #4CAF50;
+  transition: transform 0.2s;
+}
+.sus-progress-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.sus-skill-badge {
+  background-color: var(--color-sus-green-light);
+  color: var(--color-sus-green);
+  border: 1px solid var(--color-sus-green-border);
+  padding: 8px 15px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sus-match-score {
+  background-color: var(--color-sus-green-light);
+  color: var(--color-sus-green);
+  border: 1px solid var(--color-sus-green-border);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.sus-tag-red { color: var(--color-sus-red); font-weight: bold; }
+.sus-tag-green { color: var(--color-sus-green); font-weight: bold; }
+
+.sus-progress-bar {
+  background-color: #eee;
+  border-radius: 10px;
+  height: 12px;
+  width: 100%;
+  overflow: hidden;
+}
+.sus-progress-fill {
+  background-color: #4CAF50;
+  height: 100%;
+  border-radius: 10px;
+  transition: width 1s ease-in-out;
+}
+
+.sus-masonry {
+  column-count: 3;
+  column-gap: 20px;
+}
+@media (max-width: 900px) { .sus-masonry { column-count: 2; } }
+@media (max-width: 600px) { .sus-masonry { column-count: 1; } }
+
+.sus-skill-card {
+  break-inside: avoid;
+  background-color: white;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.sus-skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.sus-letter {
+  font-size: 5rem;
+  font-weight: 900;
+  color: black;
+  text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.sus-letter:nth-child(1) { animation-delay: 0.5s; }
+.sus-letter:nth-child(2) { animation-delay: 1.2s; }
+.sus-letter:nth-child(3) { animation-delay: 1.9s; }
+
+.sus-enter-btn {
+  background-color: black;
+  color: white;
+  border: none;
+  padding: 15px 50px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  opacity: 0;
+  animation: fadeIn 0.5s forwards;
+  animation-delay: 2.8s;
+}
+.sus-enter-btn:hover {
+  transform: scale(1.05);
+  background-color: #333;
+}
+
+.sus-step-indicator {
+  color: var(--color-sus-red);
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sus-rating-stars { color: var(--color-sus-gold); font-weight: bold; }
+
+.sus-chat-wrapper {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  border: 1px solid #eee;
+  overflow: hidden;
+}
+
+.sus-chat-header {
+  background-color: black;
+  color: white;
+  padding: 15px 25px;
+}
+
+.sus-bubble-received {
+  align-self: flex-start;
+  background: #e9ecef;
+  color: #333;
+  border-bottom-left-radius: 5px;
+}
+
+.sus-bubble-sent {
+  align-self: flex-end;
+  background: var(--color-sus-red);
+  color: white;
+  border-bottom-right-radius: 5px;
+}
+
+.sus-bubble-special {
+  background-color: var(--color-cream);
+  color: black;
+  border: 2px dashed var(--color-sus-red);
+  align-self: center;
+  font-weight: bold;
+  border-radius: 10px;
+  max-width: 90%;
+  text-align: center;
+}
+
+.center-container {
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
